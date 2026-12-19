@@ -1,0 +1,54 @@
+'use client'
+import {useState} from 'react'
+import {Waves,BookOpen,ListChecks,KeyRound,CookingPot,Sofa,Sun,Bath,Sparkles,ShieldCheck,ChevronDown} from 'lucide-react'
+const rooms=[
+ [KeyRound,'Ingreso al departamento',[
+ 'Traigan sus propias sábanas y toallas. Hay almohadas, acolchados y una manta de invierno.',
+ 'Al llegar, revisen el estado del departamento y de todo el equipamiento.']],
+ [CookingPot,'Cocina y electrodomésticos',[
+ 'El termotanque ya está encendido. No lo apaguen, manipulen ni cambien su regulación.',
+ 'Usen los electrodomésticos y utensilios con cuidado. No dejen artefactos funcionando sin supervisión.',
+ 'No introduzcan metales en el microondas ni apoyen recipientes calientes directamente sobre los muebles.',
+ 'No tiren aceite, grasa ni restos de comida por la pileta.']],
+ [Sofa,'Living, comedor y dormitorio',[
+ 'El televisor y el TV Box tienen controles separados. Pueden usar sus cuentas de Netflix y otras plataformas.',
+ 'Eviten sentarse o acostarse con ropa mojada sobre camas, sillones y almohadones.',
+ 'No muevan ni manipulen los espejos. Cuiden los vidrios, ventanas, cortinas, persianas y aberturas.',
+ 'No cubran la estufa con ropa ni otros objetos. No saquen muebles ni accesorios del departamento.']],
+ [Sun,'Balcón y fumadores',[
+ 'Cuiden las sillas y la mesa de vidrio. No se sienten ni se apoyen sobre la mesa.',
+ 'Si llueve o hay viento fuerte, guarden los almohadones adentro.',
+ 'El reflector solar tiene control remoto. Apáguenlo después de usarlo.',
+ 'Usen el tender solo para ropa y toallas. No lo sobrecarguen ni se apoyen o cuelguen de él.',
+ 'No cuelguen nada de la baranda exterior ni arrojen líquidos, residuos u objetos desde el balcón.',
+ 'Un adulto debe supervisar a los menores en todo momento.',
+ 'Solo se permite fumar al aire libre. Usen el cenicero de la cocina y no tiren cenizas ni colillas desde el balcón.']],
+ [Bath,'Baño',[
+ 'Al ducharse, coloquen la cortina dentro de la bañadera y usen la alfombra para evitar resbalones.',
+ 'No tiren toallitas húmedas ni productos de higiene personal al inodoro.',
+ 'Después de ducharse, ventilen el baño y sequen el agua del piso.']],
+ [Sparkles,'Higiene y limpieza',[
+ 'De cortesía dejamos jabón líquido, papel higiénico, rollo de cocina y artículos básicos de limpieza.',
+ 'Hay escobas, secador de piso y trapos. Usen los productos con cuidado y no mezclen químicos.',
+ 'Depositen la basura en bolsas cerradas en la tolva del edificio dentro de los horarios permitidos.',
+ 'Sacúdanse la arena antes de entrar.']],
+ [ShieldCheck,'Convivencia y seguridad',[
+ 'Respeten las normas del edificio, los horarios de silencio y la cantidad autorizada de huéspedes. Eviten fiestas y ruidos molestos.',
+ 'Cuiden los espacios comunes y mantengan la puerta del departamento bien cerrada.',
+ 'No manipulen las instalaciones de electricidad, gas ni agua.',
+ 'Avisen al propietario ante cualquier incidente, desperfecto, rotura, faltante o pérdida de llaves.']]
+]
+const tasks=['Dejar el departamento ordenado y sin suciedad excesiva','Lavar, secar y guardar la vajilla','Retirar los alimentos personales y la basura','Limpiar el cenicero','Guardar los almohadones del balcón','Devolver muebles, controles y accesorios a sus lugares','Cerrar sesión en todas las plataformas de streaming','Apagar hornallas, horno, TV, TV Box, estufa, luces y reflector exterior','Cerrar todas las canillas','Dejar la heladera conectada y el termotanque encendido','Cerrar las ventanas y la abertura del balcón','Revisar cajones, gavetas y placares para no olvidar pertenencias']
+export default function Home(){
+ const [exit,setExit]=useState(false)
+ const [done,setDone]=useState([])
+ return <>
+ <header><div className="intro"><small><Waves/> MAR DEL PLATA</small>
+ <h1>¡Bienvenidos a<br/>Mar del Plata!</h1>
+ <p>Esperamos que disfruten de su estadía. Acá encontrarán todo lo necesario para cuidar el departamento.</p></div></header>
+ <main>
+ <nav><button aria-pressed={!exit} onClick={()=>setExit(false)}><BookOpen/>Guía de estadía</button><button aria-pressed={exit} onClick={()=>setExit(true)}><ListChecks/>Antes de salir</button></nav>
+ <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}</li>)}</ul></details>)}</section>
+ {exit&&<section className="panel"><h2>Antes de retirarse</h2><p aria-live="polite">{done.length===tasks.length?'¡Todo listo! Buen viaje.':done.length+' de '+tasks.length+' tareas completas'}</p><progress value={done.length} max={tasks.length}/>{tasks.map(t=><label key={t}><input type="checkbox" checked={done.includes(t)} onChange={e=>setDone(e.target.checked?[...done,t]:done.filter(x=>x!==t))}/>{t}</label>)}</section>}
+ <footer><Waves/>¡Gracias por cuidar nuestro departamento!</footer></main></>
+}
