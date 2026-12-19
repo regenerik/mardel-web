@@ -2,6 +2,7 @@
 import {useState} from 'react'
 import {Wifi,Copy,Check} from 'lucide-react'
 function WifiAccess(){
+ const [open,setOpen]=useState(false)
  const password='0146033631'
  const [status,setStatus]=useState('')
  async function copy(){
@@ -12,14 +13,16 @@ function WifiAccess(){
    setStatus('Seleccioná la contraseña y copiala manualmente.')
   }
  }
- return <details className="wifi" onToggle={()=>setStatus('')}>
-  <summary><Wifi aria-hidden="true"/>Obtener WiFi<ChevronDown className="arrow"/></summary>
+ return <>
+  <button className="wifi-toggle" aria-expanded={open} aria-controls="wifi-info" onClick={()=>{setOpen(!open);setStatus('')}}><Wifi aria-hidden="true"/>Obtener WiFi<ChevronDown className="arrow"/></button>
+  <div className="wifi" id="wifi-info" hidden={!open}>
   <div><strong>Red</strong> Fibertel WiFi819 2.4GHz</div>
   <div><strong>Contraseña</strong> <code>{password}</code></div>
   <button type="button" onClick={copy}>{status==='Contraseña copiada'?<Check/>:<Copy/>}Copiar contraseña</button>
   <div role="status">{status}</div>
   <p>En los ajustes de WiFi de tu dispositivo, elegí la red indicada, pegá la contraseña y tocá «Conectar».</p>
- </details>
+  </div>
+ </>
 }
 import {Waves,BookOpen,ListChecks,KeyRound,CookingPot,Sofa,Sun,Bath,Sparkles,ShieldCheck,ChevronDown,MessageCircle} from 'lucide-react'
 const whatsapp='https://wa.me/5491149897969'
@@ -84,11 +87,13 @@ export default function Home(){
  <header><div className="intro"><small><Waves/> MAR DEL PLATA</small>
  <h1>¡Bienvenidos a<br/>Mar del Plata!</h1>
  <p>Esperamos que disfruten de su estadía. Acá encontrarán todo lo necesario para cuidar el departamento.</p>
+ <div className="quick-access">
  <a className="contact" href={whatsapp} target="_blank" rel="noopener noreferrer">
  <MessageCircle aria-hidden="true"/><span><strong>Escribinos por WhatsApp</strong>Dudas o emergencias del departamento</span>
- </a></div></header>
- <main>
+ </a>
  <WifiAccess/>
+ </div></div></header>
+ <main>
  <p className="reminder">Para disfrutar de una buena estadía, es <strong>muy importante leer ambas secciones.</strong></p>
  <nav><button aria-pressed={!exit} onClick={()=>setExit(false)}><BookOpen/>Guía de estadía</button><button aria-pressed={exit} onClick={()=>setExit(true)}><ListChecks/>Antes de salir</button></nav>
  <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}{t===report&&<WhatsAppLink/>}</li>)}</ul></details>)}</section>
