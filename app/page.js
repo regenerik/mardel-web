@@ -49,6 +49,7 @@ const rooms=[
  'No entren al departamento con arena. Antes de ingresar, sacúdanse la arena de los pies, el calzado y las pertenencias.',
  'No escriban, dibujen ni hagan marcas en las paredes o los muebles.',
  'Traten con cuidado los muebles, los utensilios y todos los objetos del departamento.',
+ 'Por seguridad, no se paren sobre mesas, sillas, camas, sillones ni ningún otro mueble.',
  'No saquen del departamento ningún mueble, equipo electrónico ni otro elemento del alojamiento.',
  'Si vienen con mascotas, limpien todo lo que ensucien, tanto en el departamento como en el resto del edificio.',
  'No está permitido pasear a las mascotas por las áreas comunes del edificio.',
