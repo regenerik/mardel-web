@@ -1,6 +1,15 @@
 'use client'
 import {useState} from 'react'
 import {Waves,BookOpen,ListChecks,KeyRound,CookingPot,Sofa,Sun,Bath,Sparkles,ShieldCheck,ChevronDown,MessageCircle} from 'lucide-react'
+const whatsapp='https://wa.me/5491149897969'
+const report='Avisen al propietario ante cualquier incidente, desperfecto, rotura, faltante o pérdida de llaves.'
+function WhatsAppLink(){
+ return <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Avisar al propietario por WhatsApp" className="report">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+ <path fill="currentColor" d="M12 1a11 11 0 1 1-5.4 20.6L1 23l1.5-5.5A11 11 0 0 1 12 1Z"/>
+ <path fill="white" d="M8 6c.5 0 .8.1 1 .6l1.1 2.6c.2.4 0 .7-.3 1.1l-.8 1c.9 1.7 2.1 2.8 4 3.6l1.3-1.5c.2-.3.5-.4.9-.2l2.8 1.3c.3.2.3.6.2 1.2-.3 1.5-2 2.5-3.5 2.2-4.4-.9-8.7-5.2-9-8.5C5.6 8 6.5 6 8 6Z"/>
+ </svg></a>
+}
 const rooms=[
  [KeyRound,'Ingreso al departamento',[
  'Traigan sus propias sábanas y toallas. Hay almohadas, acolchados y una manta de invierno.',
@@ -36,7 +45,14 @@ const rooms=[
  'Respeten las normas del edificio, los horarios de silencio y la cantidad autorizada de huéspedes. Eviten fiestas y ruidos molestos.',
  'Cuiden los espacios comunes y mantengan la puerta del departamento bien cerrada.',
  'No manipulen las instalaciones de electricidad, gas ni agua.',
- 'Avisen al propietario ante cualquier incidente, desperfecto, rotura, faltante o pérdida de llaves.']]
+ report,
+ 'No entren al departamento con arena. Antes de ingresar, sacúdanse la arena de los pies, el calzado y las pertenencias.',
+ 'No escriban, dibujen ni hagan marcas en las paredes o los muebles.',
+ 'Traten con cuidado los muebles, los utensilios y todos los objetos del departamento.',
+ 'No saquen del departamento ningún mueble, equipo electrónico ni otro elemento del alojamiento.',
+ 'Si vienen con mascotas, limpien todo lo que ensucien, tanto en el departamento como en el resto del edificio.',
+ 'No está permitido pasear a las mascotas por las áreas comunes del edificio.',
+ 'Cada inquilino es responsable de su propia seguridad y de la de los niños y las mascotas a su cargo. Esta responsabilidad se extiende a todo el departamento y al edificio, incluidos el balcón, los ascensores, las escaleras y las demás instalaciones.']]
 ]
 const tasks=['Dejar el departamento ordenado y sin suciedad excesiva','Lavar, secar y guardar la vajilla','Retirar los alimentos personales y la basura','Limpiar el cenicero','Guardar los almohadones del balcón','Devolver muebles, controles y accesorios a sus lugares','Cerrar sesión en todas las plataformas de streaming','Apagar hornallas, horno, TV, TV Box, estufa, luces y reflector exterior','Cerrar todas las canillas','Dejar la heladera conectada y el termotanque encendido','Cerrar las ventanas y la abertura del balcón','Revisar cajones, gavetas y placares para no olvidar pertenencias']
 export default function Home(){
@@ -46,13 +62,13 @@ export default function Home(){
  <header><div className="intro"><small><Waves/> MAR DEL PLATA</small>
  <h1>¡Bienvenidos a<br/>Mar del Plata!</h1>
  <p>Esperamos que disfruten de su estadía. Acá encontrarán todo lo necesario para cuidar el departamento.</p>
- <a className="contact" href="https://wa.me/5491149897969" target="_blank" rel="noopener noreferrer">
+ <a className="contact" href={whatsapp} target="_blank" rel="noopener noreferrer">
  <MessageCircle aria-hidden="true"/><span><strong>Escribinos por WhatsApp</strong>Dudas o emergencias del departamento</span>
  </a></div></header>
  <main>
  <p className="reminder">Para disfrutar de una buena estadía, es <strong>muy importante leer ambas secciones.</strong></p>
  <nav><button aria-pressed={!exit} onClick={()=>setExit(false)}><BookOpen/>Guía de estadía</button><button aria-pressed={exit} onClick={()=>setExit(true)}><ListChecks/>Antes de salir</button></nav>
- <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}</li>)}</ul></details>)}</section>
+ <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}{t===report&&<WhatsAppLink/>}</li>)}</ul></details>)}</section>
  {exit&&<section className="panel"><h2>Antes de retirarse</h2><p aria-live="polite">{done.length===tasks.length?'¡Todo listo! Buen viaje.':done.length+' de '+tasks.length+' tareas completas'}</p><progress value={done.length} max={tasks.length}/>{tasks.map(t=><label key={t}><input type="checkbox" checked={done.includes(t)} onChange={e=>setDone(e.target.checked?[...done,t]:done.filter(x=>x!==t))}/>{t}</label>)}</section>}
  <footer><Waves/>¡Gracias por cuidar nuestro departamento!</footer></main></>
 }

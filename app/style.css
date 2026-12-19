@@ -65,3 +65,4 @@ header:after{width:100%;clip-path:polygon(0 12%,45% 25%,75% 85%,100% 5%,100% 100
 .contact:hover,.contact:focus-visible{background:#054d3b}
 .reminder{text-align:center;margin:0 8px 18px;color:#153d53}
 @media(max-width:760px){.contact{max-width:100%}}
+.report{display:inline-grid;place-items:center;width:36px;height:36px;vertical-align:middle;color:#098448;border-radius:50%}.report:is(:hover,:focus-visible){background:#dcf5e8}
