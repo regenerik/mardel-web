@@ -1,6 +1,6 @@
 'use client'
 import {useState} from 'react'
-import {Waves,BookOpen,ListChecks,KeyRound,CookingPot,Sofa,Sun,Bath,Sparkles,ShieldCheck,ChevronDown} from 'lucide-react'
+import {Waves,BookOpen,ListChecks,KeyRound,CookingPot,Sofa,Sun,Bath,Sparkles,ShieldCheck,ChevronDown,MessageCircle} from 'lucide-react'
 const rooms=[
  [KeyRound,'Ingreso al departamento',[
  'Traigan sus propias sábanas y toallas. Hay almohadas, acolchados y una manta de invierno.',
@@ -45,8 +45,12 @@ export default function Home(){
  return <>
  <header><div className="intro"><small><Waves/> MAR DEL PLATA</small>
  <h1>¡Bienvenidos a<br/>Mar del Plata!</h1>
- <p>Esperamos que disfruten de su estadía. Acá encontrarán todo lo necesario para cuidar el departamento.</p></div></header>
+ <p>Esperamos que disfruten de su estadía. Acá encontrarán todo lo necesario para cuidar el departamento.</p>
+ <a className="contact" href="https://wa.me/5491149897969" target="_blank" rel="noopener noreferrer">
+ <MessageCircle aria-hidden="true"/><span><strong>Escribinos por WhatsApp</strong>Dudas o emergencias del departamento</span>
+ </a></div></header>
  <main>
+ <p className="reminder">Para disfrutar de una buena estadía, es <strong>muy importante leer ambas secciones.</strong></p>
  <nav><button aria-pressed={!exit} onClick={()=>setExit(false)}><BookOpen/>Guía de estadía</button><button aria-pressed={exit} onClick={()=>setExit(true)}><ListChecks/>Antes de salir</button></nav>
  <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}</li>)}</ul></details>)}</section>
  {exit&&<section className="panel"><h2>Antes de retirarse</h2><p aria-live="polite">{done.length===tasks.length?'¡Todo listo! Buen viaje.':done.length+' de '+tasks.length+' tareas completas'}</p><progress value={done.length} max={tasks.length}/>{tasks.map(t=><label key={t}><input type="checkbox" checked={done.includes(t)} onChange={e=>setDone(e.target.checked?[...done,t]:done.filter(x=>x!==t))}/>{t}</label>)}</section>}
