@@ -1,4 +1,5 @@
 'use client'
+import Chat from './Chat'
 import {useState} from 'react'
 import {Wifi,Copy,Check} from 'lucide-react'
 function WifiAccess(){
@@ -63,10 +64,10 @@ const rooms=[
  [Sparkles,'Higiene y limpieza',[
  'De cortesía dejamos jabón líquido, papel higiénico, rollo de cocina y artículos básicos de limpieza.',
  'Hay escobas, secador de piso y trapos. Usen los productos con cuidado y no mezclen químicos.',
- 'Depositen la basura en bolsas cerradas en la tolva del edificio dentro de los horarios permitidos.',
+ 'Depositen la basura en bolsas cerradas en el contenedor al lado de la escalera después de las 19 h.',
  'Sacúdanse la arena antes de entrar.']],
  [ShieldCheck,'Convivencia y seguridad',[
- 'Respeten las normas del edificio, los horarios de silencio y la cantidad autorizada de huéspedes. Eviten fiestas y ruidos molestos.',
+ 'Respeten las normas del edificio, el horario de silencio desde las 22 h y el máximo de 3 huéspedes. Eviten fiestas y ruidos molestos.',
  'Cuiden los espacios comunes y mantengan la puerta del departamento bien cerrada.',
  'No manipulen las instalaciones de electricidad, gas ni agua.',
  report,
@@ -98,5 +99,5 @@ export default function Home(){
  <nav><button aria-pressed={!exit} onClick={()=>setExit(false)}><BookOpen/>Guía de estadía</button><button aria-pressed={exit} onClick={()=>setExit(true)}><ListChecks/>Antes de salir</button></nav>
  <section hidden={exit}>{rooms.map(([Icon,name,items],i)=><details key={name} open={i===0}><summary><span><Icon/></span>{name}<ChevronDown className="arrow"/></summary><ul>{items.map(t=><li key={t}>{t}{t===report&&<WhatsAppLink/>}</li>)}</ul></details>)}</section>
  {exit&&<section className="panel"><h2>Antes de retirarse</h2><p aria-live="polite">{done.length===tasks.length?'¡Todo listo! Buen viaje.':done.length+' de '+tasks.length+' tareas completas'}</p><progress value={done.length} max={tasks.length}/>{tasks.map(t=><label key={t}><input type="checkbox" checked={done.includes(t)} onChange={e=>setDone(e.target.checked?[...done,t]:done.filter(x=>x!==t))}/>{t}</label>)}</section>}
- <footer><Waves/>¡Gracias por cuidar nuestro departamento!</footer></main></>
+ <footer><Waves/>¡Gracias por cuidar nuestro departamento!</footer></main><Chat rooms={rooms} tasks={tasks} whatsapp={whatsapp}/></>
 }

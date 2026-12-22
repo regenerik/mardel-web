@@ -78,3 +78,20 @@ header:after{width:100%;clip-path:polygon(0 12%,45% 25%,75% 85%,100% 5%,100% 100
 .wifi code{user-select:all;font-size:18px}
 .wifi button{margin:12px 0;padding:10px 15px}
 .wifi [role=status]{font-weight:600;color:#09664e}
+.ia-launch,.ia{position:fixed;right:18px;bottom:max(20px,env(safe-area-inset-bottom));z-index:20;box-shadow:0 6px 28px #103a5240}
+.ia-launch{height:60px;width:60px;border:3px solid white;border-radius:50% 50% 5px 50%;font-size:20px;background:#126575}
+.ia{display:flex;flex-direction:column;background:white;width:min(380px,calc(100vw - 32px));height:min(550px,calc(100dvh - 54px));border-radius:22px;overflow:hidden;font-size:15px}
+.ia-top,.ia form{display:flex;align-items:center;padding:10px;gap:5px}
+.ia-top{background:#165568;color:white;padding-left:14px}
+.ia-top strong{margin-right:auto;line-height:1.2}
+.ia button{padding:10px}
+.ia-top button:hover{background:#327587}
+.ia-log{flex:1;overflow:auto;overscroll-behavior:contain;background:#f5faf9;padding:14px}
+.ia-log div,.ia-log button{padding:10px 13px;border-radius:15px 15px 15px 3px;background:white;color:#174256;max-width:92%;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ia-log button{border:1px solid #7bbfb8;text-align:left;font-size:14px}
+.ia-log .user{background:#d4eee9;margin-left:auto;width:fit-content;border-radius:15px 15px 3px}
+.ia form input{font:16px system-ui;flex:1;min-width:0;padding:10px;border:1px solid #aec4ca;border-radius:12px}
+.ia button:disabled{opacity:.5;cursor:default}
+.ia-note{font-size:12px;padding:0 14px 12px}
+.ia a{color:#09664e;font-weight:bold}
+@media print{.ia,.ia-launch{display:none}}
